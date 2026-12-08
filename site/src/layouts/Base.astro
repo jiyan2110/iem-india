@@ -1,9 +1,7 @@
 ---
-import '@fontsource-variable/bricolage-grotesque/index.css';
-import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/libre-franklin/index.css';
 import '../styles/global.css';
 import { PDF_URL, LINKEDIN_URL, SITE_TITLE, SITE_URL, AUTHOR } from '../lib/site';
-import { meta } from '../lib/data';
 
 interface Props {
   title: string;
@@ -46,7 +44,7 @@ const nav = [
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={SITE_URL + '/preview.png'} />
-    <meta name="theme-color" content="#f6f1e7" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="color-scheme" content="light only" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <script is:inline>
@@ -99,27 +97,13 @@ const nav = [
     {
       !bare && (
     <footer class="site-foot">
-      <svg class="curve" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          d="M0 22 C70 20 110 22 160 34 S250 42 310 40 S385 14 425 9 S475 30 505 40 S565 54 600 57"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          vector-effect="non-scaling-stroke"></path>
-      </svg>
       <div class="wrap foot-grid">
-        <p>
-          A side project by {AUTHOR}, made over a Diwali break. Not a shop, not sponsored, no affiliate links.
-        </p>
+        <p>A side project by {AUTHOR}, made over a Diwali break.</p>
         <ul>
           <li><a href={PDF_URL}>Read the write-up (PDF)</a></li>
           <li><a href={LINKEDIN_URL}>LinkedIn</a></li>
           <li><a href="/about">Credits and sources</a></li>
         </ul>
-        <p class="muted small">
-          Data built {meta.built}. Prices and stock change; check the store before you buy. Specs and box contents are
-          as claimed by the store.
-        </p>
       </div>
     </footer>
       )
@@ -160,10 +144,8 @@ const nav = [
     position: sticky;
     top: 0;
     z-index: 30;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    border-bottom: 2px solid var(--rule);
   }
   .bar {
     display: flex;
@@ -178,7 +160,7 @@ const nav = [
     font-family: var(--display);
     font-weight: 800;
     font-size: 1.1rem;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     color: var(--ink);
     text-decoration: none;
     margin-right: auto;
@@ -247,15 +229,6 @@ const nav = [
     color: var(--ink);
     box-shadow: inset 0 -2px 0 var(--accent);
   }
-  .theme {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 0;
-    background: none;
-    border-radius: var(--r);
-  }
   @media (min-width: 900px) {
     nav.wide {
       display: flex;
@@ -269,16 +242,11 @@ const nav = [
     padding-bottom: 6rem;
     color: var(--muted);
   }
-  .curve {
-    display: block;
-    width: 100%;
-    height: 60px;
-    color: var(--accent);
-  }
   .foot-grid {
     display: grid;
     gap: 0.75rem;
     padding-top: 1rem;
+    border-top: 2px solid var(--rule);
   }
   .foot-grid ul {
     list-style: none;

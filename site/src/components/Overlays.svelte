@@ -520,8 +520,6 @@
     font-family: var(--body);
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--muted);
     border: 1px dashed var(--line);
     border-radius: var(--r);
@@ -765,8 +763,6 @@
     font-style: normal;
     font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--teal);
     border: 1px solid var(--teal);
     border-radius: var(--r);
@@ -775,10 +771,8 @@
   }
   .compare .group th {
     padding-top: 1rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
+    font-size: 0.85rem;
+    color: var(--ink);
   }
   .compare .wrapb :global(.badge) {
     white-space: normal;

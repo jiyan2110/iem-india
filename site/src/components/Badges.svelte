@@ -20,12 +20,10 @@
     Proxy: base model measured
   </span>
 {:else}
-  <span class="badge">{iem.n_measurers} measurer{iem.n_measurers === 1 ? '' : 's'}</span>
+  <span class="count">{iem.n_measurers} measurer{iem.n_measurers === 1 ? '' : 's'}</span>
 {/if}
 {#if stock}
-  {#if inStock(iem)}
-    <span class="badge ok">In stock</span>
-  {:else}
+  {#if !inStock(iem)}
     <span class="badge sold" title={iem.availability_note || undefined}>
       <svg viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"
         ><circle cx="6" cy="6" r="4.6" fill="none" stroke="currentColor" stroke-width="1.4" /><path
@@ -40,6 +38,11 @@
 {/if}
 
 <style>
+  .count {
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
   .sold {
     color: var(--ink);
     border-color: var(--ink);

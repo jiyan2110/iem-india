@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { iems, meta, removed } from '../lib/data';
-import { PDF_URL, LINKEDIN_URL, AUTHOR } from '../lib/site';
+import { AUTHOR } from '../lib/site';
 
 const tally = new Map<string, number>();
 for (const i of iems) for (const m of i.measurers) tally.set(m, (tally.get(m) ?? 0) + 1);
@@ -13,16 +13,10 @@ const measurers = [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].locale
   description="Who made IEM India, whose measurements it stands on, and what the data cannot tell you."
 >
   <article class="narrow page">
-    <p class="eyebrow">About</p>
-    <h1>Credits, sources and limits.</h1>
+    <h1>Credits, sources and limits</h1>
     <p class="lede">
       I'm {AUTHOR}. I built this over a Diwali break because choosing a first IEM in India is confusing, and I wanted
       to see what the measurements say once the marketing is taken away.
-    </p>
-    <p class="cta">
-      <a class="btn" href={PDF_URL}>Read the write-up (PDF)</a>
-      <a class="btn ghost" href={LINKEDIN_URL}>LinkedIn</a>
-      <a class="btn ghost" href="/how">How I did it</a>
     </p>
 
     <section>
@@ -54,7 +48,6 @@ const measurers = [...tally.entries()].sort((a, b) => b[1] - a[1] || a[0].locale
 
     <section>
       <h2>Sources</h2>
-      <p>Each source is labelled as evidence (papers and documents) or data.</p>
       <ul class="sources">
         {
           meta.sources.map((s) => (

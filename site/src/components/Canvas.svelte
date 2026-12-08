@@ -601,7 +601,6 @@
     <div class="group read">
       <h2>Reading this view</h2>
       <p>{insight}</p>
-      <p class="muted">{meta.disclaimers[1]}</p>
       {#if left > 0}
         <p class="muted">{left} {plugLabel(ui.plug)} IEMs have no value for these axes, so they are not drawn.</p>
       {/if}
@@ -1147,13 +1146,10 @@
   }
   .group h2 {
     margin: 0;
-    letter-spacing: 0.1em !important;
     font-family: var(--body);
-    font-size: 0.7rem;
+    font-size: 0.85rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
+    color: var(--ink);
   }
   .pick {
     display: grid;

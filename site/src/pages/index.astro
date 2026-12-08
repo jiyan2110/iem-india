@@ -1,7 +1,7 @@
 ---
 // The homepage: the IEM India story told as one scrolling piece. The full chart lives at /chart.
-import '@fontsource-variable/bricolage-grotesque/index.css';
-import '@fontsource-variable/instrument-sans/wght.css';
+import '@fontsource-variable/libre-franklin/index.css';
+import '../styles/global.css';
 import Story from '../components/Story.svelte';
 import { SITE_URL } from '../lib/site';
 
@@ -16,7 +16,7 @@ const description =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light only" />
-    <meta name="theme-color" content="#f6f1e7" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={SITE_URL + '/'} />
@@ -44,30 +44,14 @@ const description =
     <main><Story client:load /></main>
     <footer class="end">
       <p>
-        Made by <a href="https://www.linkedin.com/in/jiyanbhatt/">Jiyan Bhatt</a>. Sound scores from independent measurers on
-        squig.link, scored with the Harman in-ear model. <a href="/about">Credits</a>.
+        Made by <a href="https://www.linkedin.com/in/jiyanbhatt/">Jiyan Bhatt</a>. Measurements from squig.link.
+        <a href="/about">Credits</a>.
       </p>
     </footer>
   </body>
 </html>
 
 <style is:global>
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-  }
-  html {
-    color-scheme: light only;
-  }
-  html,
-  body {
-    margin: 0;
-    background: #f6f1e7;
-    color: #161616;
-    -webkit-font-smoothing: antialiased;
-    font-variant-numeric: tabular-nums;
-  }
   .top {
     position: fixed;
     z-index: 20;
@@ -76,33 +60,35 @@ const description =
     justify-content: space-between;
     align-items: center;
     padding: 0.8rem 1rem;
-    font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+    background: var(--bg);
+    border-bottom: 2px solid var(--rule);
+    font-family: var(--body);
     font-size: 0.85rem;
     pointer-events: none;
   }
   .top a {
     pointer-events: auto;
-    color: #161616;
+    color: var(--ink);
     text-decoration: none;
     font-weight: 700;
   }
   .top .mark {
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: 1rem;
   }
   .top .skip {
     padding: 0.35rem 0.7rem;
-    border-bottom: 2px solid #e8432c;
+    border-bottom: 2px solid var(--accent);
   }
   .end {
     padding: 3rem 1.25rem 4rem;
-    font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+    font-family: var(--body);
     font-size: 0.85rem;
-    color: #5f5a52;
+    color: var(--muted);
     text-align: center;
   }
   .end a {
-    color: #161616;
+    color: var(--ink);
   }
 </style>

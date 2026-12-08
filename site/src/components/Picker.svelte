@@ -73,7 +73,7 @@
         {/each}
       </ol>
       <p class="small muted">
-        In stock, measured, ranked with the default weights. {matches.length} IEM{matches.length === 1 ? '' : 's'} fit.
+        {matches.length} IEM{matches.length === 1 ? '' : 's'} fit.
         <a {href}>See everything in this budget</a>
         {#if picks.length > 1}
           or
@@ -132,21 +132,24 @@
     gap: 0.1rem 0.7rem;
     width: 100%;
     height: 100%;
-    padding: 0.9rem;
+    padding: 0.8rem 0 0.9rem;
+    border: 0;
+    border-top: 2px solid var(--rule);
+    border-radius: 0;
+    background: none;
     text-align: left;
     align-content: start;
-    transition: transform 0.15s, box-shadow 0.15s;
   }
-  .pick:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow);
+  .pick:hover .name {
+    text-decoration: underline;
   }
   .no {
     grid-row: 1 / span 4;
     font-family: var(--display);
     font-size: 2.4rem;
+    font-weight: 800;
     line-height: 1;
-    color: var(--accent-ink);
+    color: var(--ink);
   }
   .name {
     font-family: var(--display);

@@ -151,7 +151,7 @@
 
     <section class="weights card" aria-labelledby="w-title">
       <div class="whead">
-        <h2 id="w-title">Make your own ranking</h2>
+        <h2 id="w-title">Weights</h2>
         <button class="linkbtn" type="button" disabled={!custom} onclick={() => (ui.weights = { ...DEFAULT_W })}>Reset</button>
       </div>
       {#each WKEYS as { k, label }}
@@ -183,7 +183,7 @@
         {#if custom}
           <strong>{keptTop20} of the default top 20</strong> are still in your top 20.
         {:else}
-          The three always add up to 100. Move one and watch what moves.
+          The three always add up to 100.
         {/if}
       </p>
     </section>
@@ -221,11 +221,7 @@
     </details>
 
     <div class="notes">
-      <p class="note small"><strong>Scores are fuzzy.</strong> {meta.disclaimers[1]} A gap of a point or two is a tie.</p>
-      <p class="note teal small">
-        <strong>Like less bass?</strong> In the Harman research, {meta.key_numbers.harman_listener_split}. If that is you,
-        favour IEMs with a slightly positive tilt. Each IEM's tilt is in its details.
-      </p>
+      <p class="note small">A gap of a point or two is a tie.</p>
     </div>
   </div>
 
@@ -250,7 +246,6 @@
       <li><i class="sw sound"></i>Sound</li>
       <li><i class="sw hardware"></i>Hardware</li>
       <li><i class="sw box"></i>In the box</li>
-      <li class="muted">Rank is within {plugLabel(ui.plug)}; filters hide rows but never change ranks.</li>
     </ul>
 
     {#if visible.length}
@@ -389,10 +384,9 @@
   }
   .presets {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.3rem;
-    overflow-x: auto;
     padding: 0.3rem 0 0.2rem;
-    scrollbar-width: none;
   }
   .chip {
     flex: none;

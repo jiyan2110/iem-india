@@ -85,18 +85,15 @@ const steps = [
   ['removed', 'Discontinued'],
   ['pipeline', 'Pipeline'],
 ];
-const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padStart(2, '0');
+const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1);
 ---
 
 <Base
   title="How I did it · IEM India"
   description="Thirteen decisions behind the IEM India rankings: the papers, the data sources, the formula, and what was thrown away."
 >
-  <div class="progress" aria-hidden="true"></div>
-
   <header class="narrow top">
-    <p class="eyebrow">Method</p>
-    <h1>How I did it.</h1>
+    <h1>Method</h1>
     <p class="lede">
       Thirteen decisions, in the order I made them. Some of them are about what to build. More of them are about what
       to throw away.
@@ -117,9 +114,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
     </nav>
 
     <div class="story">
-      <section id="scope" class="step reveal">
+      <section id="scope" class="step">
         <span class="no">{no('scope')}</span>
-        <h2>Pick a small, honest scope.</h2>
+        <h2>Pick a small, honest scope</h2>
         <p>{meta.scope.replace('Rs ', '₹')}</p>
         <div class="split" role="img" aria-label={`${c['3_5mm']} 3.5 mm IEMs and ${c.type_c} Type-C IEMs`}>
           <span style={`flex:${c['3_5mm']}`}><b>{c['3_5mm']}</b> 3.5 mm</span>
@@ -131,9 +128,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         </p>
       </section>
 
-      <section id="sound" class="step reveal">
+      <section id="sound" class="step">
         <span class="no">{no('sound')}</span>
-        <h2>Score sound with one published model.</h2>
+        <h2>Score sound with one published model</h2>
         <p>
           Sound is the Harman in-ear predicted preference model and nothing else. It is a peer-reviewed formula that
           predicts how much listeners will like an IEM's tuning from its measured frequency response.
@@ -147,9 +144,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         </p>
       </section>
 
-      <section id="measurements" class="step reveal">
+      <section id="measurements" class="step">
         <span class="no">{no('measurements')}</span>
-        <h2>Use measurements other people already made.</h2>
+        <h2>Use measurements other people already made</h2>
         <p>
           The frequency responses come from public squig.link databases, compiled by the open-source Squig-Rank
           project. All of them use 711-type couplers. I recompute the score from three numbers per measurement:
@@ -184,9 +181,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         </p>
       </section>
 
-      <section id="left-out" class="step reveal">
+      <section id="left-out" class="step">
         <span class="no">{no('left-out')}</span>
-        <h2>Leave out the sources that said no.</h2>
+        <h2>Leave out the sources that said no</h2>
         <p>Some of the best-known sources are missing on purpose. Each one either keeps its data private or asks not to be collected.</p>
         <ul class="excl">
           {
@@ -204,9 +201,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         <blockquote>I respected every site's wishes.</blockquote>
       </section>
 
-      <section id="reviews" class="step reveal">
+      <section id="reviews" class="step">
         <span class="no">{no('reviews')}</span>
-        <h2>Build a review pipeline. Then delete it.</h2>
+        <h2>Build a review pipeline, then delete it</h2>
         <ol class="funnel">
           <li>
             <b>Store reviews</b>
@@ -227,9 +224,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         </ol>
       </section>
 
-      <section id="claims" class="step reveal">
+      <section id="claims" class="step">
         <span class="no">{no('claims')}</span>
-        <h2>Take store claims as claims.</h2>
+        <h2>Take store claims as claims</h2>
         <p>
           If a store says an IEM has a "woody sound", that is recorded as a claim and never verified. The same goes for
           specs and box contents. Everywhere you see them on this site, they carry this label:
@@ -238,9 +235,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         <p class="muted small">{meta.disclaimers[0]}</p>
       </section>
 
-      <section id="debate" class="step reveal">
+      <section id="debate" class="step">
         <span class="no">{no('debate')}</span>
-        <h2>Let two AI agents argue the formula out.</h2>
+        <h2>Let two AI agents argue the formula out</h2>
         <p>
           I did not want to hand-pick weights and call it science. So one agent proposed a scoring formula and a second
           one attacked it. Both could use only the data. It converged in {DEBATE.rounds} rounds, about {DEBATE.minutes} minutes.
@@ -268,9 +265,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         <p class="muted small">The exchange above is condensed. The three fixes are real and each one changed the final formula.</p>
       </section>
 
-      <section id="weights" class="step reveal">
+      <section id="weights" class="step">
         <span class="no">{no('weights')}</span>
-        <h2>Set default weights. Then check what they really do.</h2>
+        <h2>Set default weights, then check what they really do</h2>
         <p>
           The defaults are sound {DEFAULT_W.sound}, hardware {DEFAULT_W.hardware}, in the box {DEFAULT_W.box}. But a weight is
           not the same as influence. Sound scores vary a lot between IEMs; box contents barely do.
@@ -311,9 +308,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         <p><a href="/explore">Try it with the sliders</a>.</p>
       </section>
 
-      <section id="uncertainty" class="step reveal">
+      <section id="uncertainty" class="step">
         <span class="no">{no('uncertainty')}</span>
-        <h2>Build the doubt into the score.</h2>
+        <h2>Build the doubt into the score</h2>
         <p>
           Independent measurers disagree on the same IEM by a standard deviation of {k.between_measurer_sd} points. So every
           score is reduced by a margin of error, √({VARIANCE} ÷ measurers). One measurer costs {margin(1).toFixed(1)} points.
@@ -367,9 +364,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         </ul>
       </section>
 
-      <section id="value" class="step reveal">
+      <section id="value" class="step">
         <span class="no">{no('value')}</span>
-        <h2>Refuse to fit a curve that is not there.</h2>
+        <h2>Refuse to fit a curve that is not there</h2>
         <p>
           The usual way to find value is to fit a price curve and see who beats it. Here the R² of Harman score against
           log price is {r2Text('3.5mm')} for 3.5 mm and {r2Text('Type-C')} for Type-C. There is no curve to beat.
@@ -383,9 +380,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         <p class="formula mono">{meta.formulas.value_score}</p>
       </section>
 
-      <section id="missing" class="step reveal">
+      <section id="missing" class="step">
         <span class="no">{no('missing')}</span>
-        <h2>Do not punish a store for writing less.</h2>
+        <h2>Do not punish a store for writing less</h2>
         <p>
           Some stores list every accessory. Others write two lines. If a missing spec counted as "no", the product would
           sink because of the store's copywriting. So a missing item gets the average rate for that item, not zero.
@@ -397,9 +394,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         </ul>
       </section>
 
-      <section id="removed" class="step reveal">
+      <section id="removed" class="step">
         <span class="no">{no('removed')}</span>
-        <h2>Remove an IEM only on a real signal.</h2>
+        <h2>Remove an IEM only on a real signal</h2>
         <p>
           Sold out is not the same as discontinued. An IEM is removed only if there is a clearance tag or a newer version
           in stock. {removed.length} were removed. Everything else that is sold out stays, with a flag.
@@ -428,9 +425,9 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         <p class="muted small">{meta.disclaimers[2]}</p>
       </section>
 
-      <section id="pipeline" class="step reveal">
+      <section id="pipeline" class="step">
         <span class="no">{no('pipeline')}</span>
-        <h2>Make every number reproducible.</h2>
+        <h2>Make every number reproducible</h2>
         <ol class="flow">
           <li><b>Collect politely</b><span>Rate-limited requests to public store feeds from Headphone Zone, The Audio Store and Concept Kart.</span></li>
           <li><b>Read the pages</b><span>{PAGES_READ} product pages read by parallel AI agents for specs and box contents.</span></li>
@@ -454,17 +451,6 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
       var steps = document.querySelectorAll('.step');
       var links = document.querySelectorAll('.toc a');
       if (!('IntersectionObserver' in window)) return;
-      var show = new IntersectionObserver(
-        function (es) {
-          es.forEach(function (e) {
-            if (e.isIntersecting) {
-              e.target.classList.add('in');
-              show.unobserve(e.target);
-            }
-          });
-        },
-        { rootMargin: '0px 0px -12% 0px' },
-      );
       var spy = new IntersectionObserver(
         function (es) {
           es.forEach(function (e) {
@@ -478,7 +464,6 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
         { rootMargin: '-30% 0px -60% 0px' },
       );
       steps.forEach(function (s) {
-        show.observe(s);
         spy.observe(s);
       });
     })();
@@ -486,28 +471,6 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
 </Base>
 
 <style>
-  .progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    z-index: 50;
-    background: var(--accent);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-  }
-  @supports (animation-timeline: scroll()) {
-    .progress {
-      animation: grow linear both;
-      animation-timeline: scroll(root);
-    }
-    @keyframes grow {
-      to {
-        transform: scaleX(1);
-      }
-    }
-  }
   .top {
     padding-top: clamp(1.5rem, 5vw, 3.5rem);
   }
@@ -552,16 +515,15 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
     top: 2.9rem;
     width: 12px;
     height: 12px;
-    border-radius: var(--r);
-    background: var(--accent);
+    border-radius: 50%;
+    background: var(--ink);
     box-shadow: 0 0 0 4px var(--bg);
   }
   .no {
     font-family: var(--display);
     font-size: 1rem;
-    font-weight: 600;
-    color: var(--accent-ink);
-    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: var(--ink);
   }
   .step h2 {
     font-size: clamp(1.45rem, 4.6vw, 2rem);
@@ -569,21 +531,6 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
   }
   .step h3 {
     margin-top: 1.6rem;
-  }
-  :global(.js) .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-  }
-  :global(.js) .reveal.in {
-    opacity: 1;
-    transform: none;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :global(.js) .reveal {
-      opacity: 1;
-      transform: none;
-    }
   }
   .formula {
     padding: 0.8rem 0.9rem;
@@ -712,8 +659,6 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
   .claimed {
     font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: var(--muted);
     border: 1px dashed var(--muted);
     border-radius: var(--r);
@@ -728,22 +673,18 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
     margin: 0.6rem 0 0;
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--muted);
     text-align: center;
   }
   .say {
     max-width: 88%;
     padding: 0.7rem 0.9rem;
-    border-radius: 14px;
+    border-radius: var(--r);
     font-size: 0.95rem;
   }
   .say b {
     display: block;
     font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     margin-bottom: 0.15rem;
   }
   .say.pro {
@@ -966,7 +907,7 @@ const no = (id: string) => String(steps.findIndex((s) => s[0] === id) + 1).padSt
       font-size: 0.875rem;
     }
     .toc ol {
-      list-style: decimal-leading-zero;
+      list-style: decimal;
       padding-left: 1.8rem;
       margin: 0;
       color: var(--muted);

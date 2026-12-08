@@ -269,7 +269,6 @@
     {#each dots as d (d.id)}
       <i
         class="dot"
-        class:float={step === 0}
         style="width:{r * 2}px;height:{r * 2}px;margin:{-r}px 0 0 {-r}px;transform:translate({d.x}px,{d.y}px) scale({d.s});background:{d.c};opacity:{d.o};transition-delay:{d.delay}ms"
       ></i>
     {/each}
@@ -290,6 +289,7 @@
       {@const rr = quadRect(q)}
       <div
         class="stamp"
+        class:pick={q.q === 'buy'}
         class:on={curQuad?.q === q.q}
         class:r={!q.cheap}
         class:b={!q.great}
@@ -332,23 +332,21 @@
   </div>
 
   <header class="hero" class:gone={step > 0}>
-    <p class="kicker">IEM India · a story in {N} dots</p>
     <h1>Does paying more buy better sound?</h1>
     <p class="dek">I scored every beginner wired earphone sold in India under ₹10,000 from lab measurements. Scroll to see what the money buys.</p>
-    <p class="cue" aria-hidden="true">Scroll ↓</p>
   </header>
 
   <div class="steps" bind:this={stepsEl}>
     <section data-step="0" class="spacer"></section>
     <section data-step="1">
       <div class="card">
-        <h2>Meet {N} earphones.</h2>
-        <p>Each dot is one wired IEM for a 3.5 mm jack, measured by at least one independent person. Lined up by price, {inr(lo)} to {inr(hi)}.</p>
+        <h2>{N} earphones, lined up by price</h2>
+        <p>Each dot is one wired IEM for a 3.5 mm jack, measured by at least one independent person. Prices run from {inr(lo)} to {inr(hi)}.</p>
       </div>
     </section>
     <section data-step="2">
       <div class="card">
-        <h2>First, what is "good sound"?</h2>
+        <h2>What counts as good sound</h2>
         <p>
           In blind tests, researchers at Harman found most people like one shape of sound, the <em>target</em>. An earphone
           loses points for three things: <b>1</b> leaning too warm or too bright, <b>2</b> bumps and dips, <b>3</b> sitting
@@ -358,47 +356,43 @@
     </section>
     <section data-step="3">
       <div class="card">
-        <h2>So every earphone gets a sound score.</h2>
+        <h2>The sound score</h2>
         <p>Start at about 100, lose points for those three. Higher means closer to what most people like. Within about 3 points is a tie, so do not sweat small gaps.</p>
       </div>
     </section>
     <section data-step="4">
       <div class="card">
-        <h2>If money bought sound, they would climb.</h2>
+        <h2>If money bought sound, the dots would climb</h2>
         <p>They stay <em>flat</em>. Price explains <em>{r2pct}</em> of the difference in sound. Pricier is not better, it is just pricier.</p>
       </div>
     </section>
     <section data-step="5">
       <div class="card">
-        <p class="eyebrow">Corner 1 of 4</p>
-        <h2>Great sound, small price. <em>Buy from here.</em></h2>
+        <h2>Great sound, small price: <em>buy from here</em></h2>
         <p>{qCount('buy')} earphones sound better than most and cost less than {inr(mPrice)}. If this is your first pair, start here and stop worrying.</p>
       </div>
     </section>
     <section data-step="6">
       <div class="card">
-        <p class="eyebrow">Corner 2 of 4</p>
-        <h2>Great sound, bigger price. <em>Only if money is spare.</em></h2>
-        <p>{qCount('treat')} sound just as good as corner 1, they just cost more. Nothing wrong with them. You are paying extra for things that are not the sound.</p>
+        <h2>Great sound, bigger price: <em>only if money is spare</em></h2>
+        <p>{qCount('treat')} sound just as good as the cheap corner, they just cost more. Nothing wrong with them. You are paying extra for things that are not the sound.</p>
       </div>
     </section>
     <section data-step="7">
       <div class="card">
-        <p class="eyebrow">Corner 3 of 4</p>
-        <h2>Cheap, sound is behind. <em>A backup pair.</em></h2>
+        <h2>Cheap, sound is behind: <em>a backup pair</em></h2>
         <p>{qCount('backup')} cost little and sound so-so. Fine for the gym bag or the commute, where losing them will not hurt. Not your main pair.</p>
       </div>
     </section>
     <section data-step="8">
       <div class="card">
-        <p class="eyebrow">Corner 4 of 4</p>
-        <h2>Pricey and behind on sound. <em>Skip.</em></h2>
+        <h2>Pricey and behind on sound: <em>skip</em></h2>
         <p>{qCount('skip')} ask for more money and give you less sound. However nice the box looks, walk past these.</p>
       </div>
     </section>
     <section data-step="9">
       <div class="card">
-        <h2>Corner 1 against corner 4.</h2>
+        <h2>The best buy against the worst</h2>
         <p>
           The <em>{pair.cheap.name}</em> costs {inr(pair.cheap.price_inr)}. The {pair.pricey.name} costs
           {inr(pair.pricey.price_inr - pair.cheap.price_inr)} more and scores {(pair.cheap.harman_score! - pair.pricey.harman_score!).toFixed(1)}
@@ -408,13 +402,13 @@
     </section>
     <section data-step="10">
       <div class="card">
-        <h2>Split by budget, the middle barely moves.</h2>
+        <h2>Split by budget, the middle barely moves</h2>
         <p>The typical score goes <em>{bands.map((b) => b.med.toFixed(1)).join(' → ')}</em> from cheapest to dearest. Smaller than the measurement noise.</p>
       </div>
     </section>
     <section data-step="11" class="finale">
       <div class="panel">
-        <h2>Now find yours.</h2>
+        <h2>Find yours</h2>
         <div class="ctl">
           <div class="seg" role="group" aria-label="Plug">
             {#each PLUGS as p}
@@ -453,17 +447,15 @@
 
 <style>
   .story {
-    --paper: #f6f1e7;
-    --ink: #161616;
-    --muted: #5f5a52;
-    --red: #e8432c;
+    --paper: var(--bg);
+    --red: var(--accent);
     /* Darker red for text, so small words stay readable on the paper. */
-    --red-text: #b9301c;
-    --faint: #d8d0c2;
+    --red-text: var(--accent-ink);
+    --faint: var(--line);
     position: relative;
     background: var(--paper);
     color: var(--ink);
-    font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+    font-family: var(--body);
   }
   .stage {
     position: sticky;
@@ -580,20 +572,6 @@
     visibility: hidden;
     transition: none;
   }
-  .dot.float {
-    animation: bob 3.4s ease-in-out infinite alternate;
-  }
-  .dot.float:nth-child(3n) {
-    animation-duration: 4.3s;
-  }
-  .dot.float:nth-child(5n) {
-    animation-duration: 2.8s;
-  }
-  @keyframes bob {
-    to {
-      translate: 0 -10px;
-    }
-  }
 
   .axis span,
   .axis b,
@@ -636,7 +614,7 @@
   .note {
     padding: 0.05rem 0.4rem;
     background: var(--paper);
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-weight: 700;
     font-size: 0.85rem;
     white-space: nowrap;
@@ -652,8 +630,8 @@
   .stamp {
     display: grid;
     line-height: 0.9;
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
-    color: var(--red-text);
+    font-family: var(--display);
+    color: var(--ink);
     transition:
       opacity 0.4s,
       transform 0.4s;
@@ -681,14 +659,19 @@
   .stamp span {
     margin-top: 0.2rem;
     padding: 0.1rem 0.45rem;
-    border: 2px solid var(--red-text);
+    border: 2px solid var(--ink);
     font-size: 0.8rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     white-space: nowrap;
-    rotate: -3deg;
     background: var(--paper);
+  }
+  .stamp.pick {
+    color: var(--red-text);
+  }
+  .stamp.pick span {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--bg);
   }
   .midlab {
     z-index: 1;
@@ -720,7 +703,7 @@
     transform: translateX(-100%);
   }
   .xlabels .tag {
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-size: 0.85rem;
     color: var(--ink);
     transform: translateX(-100%);
@@ -734,7 +717,7 @@
     align-items: center;
     gap: 0.35rem;
     padding: 0.15rem 0.5rem 0.15rem 0.2rem;
-    background: #fff;
+    background: var(--raised);
     border: 1px solid var(--ink);
     font-size: 0.75rem;
     font-weight: 600;
@@ -747,7 +730,7 @@
     height: 1.15rem;
     border-radius: 50%;
     background: var(--red-text);
-    color: #fff;
+    color: var(--bg);
     font-size: 0.7rem;
     font-weight: 800;
     vertical-align: 0.1em;
@@ -758,18 +741,10 @@
   .xlabels .c3 {
     transform: translateY(-50%);
   }
-  .eyebrow {
-    margin: 0 0 0.3rem !important;
-    font-size: 0.72rem !important;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
   .big {
     display: grid;
     line-height: 0.88;
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     color: var(--red-text);
   }
   .big b {
@@ -788,7 +763,7 @@
     width: max-content;
     max-width: 13rem;
     padding: 0.35rem 0.6rem 0.35rem 0.35rem;
-    background: #fff;
+    background: var(--raised);
     border: 1px solid var(--ink);
     font-size: 0.75rem;
     line-height: 1.3;
@@ -805,7 +780,7 @@
     width: 3rem;
     height: 3rem;
     object-fit: contain;
-    background: #fff;
+    background: var(--raised);
   }
   .callout strong {
     display: block;
@@ -827,13 +802,13 @@
     color: var(--muted);
   }
   .bandlab b {
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-size: 1.2rem;
     color: var(--red-text);
   }
   .rank {
     transform: translate(10px, -50%);
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: 1rem;
     color: var(--red);
@@ -860,21 +835,13 @@
   .hero.gone {
     opacity: 0;
   }
-  .kicker {
-    margin: 0 0 1rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--red-text);
-  }
   h1 {
     margin: 0;
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-weight: 800;
-    font-size: clamp(2.8rem, 11vw, 6.8rem);
-    line-height: 0.9;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.6rem, 9vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   .dek {
@@ -882,19 +849,6 @@
     margin: 1.4rem 0 0;
     font-size: clamp(1.05rem, 2.6vw, 1.3rem);
     line-height: 1.45;
-  }
-  .cue {
-    margin: 2.5rem 0 0;
-    font-size: 0.8rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    animation: nudge 1.4s ease-in-out infinite alternate;
-  }
-  @keyframes nudge {
-    to {
-      transform: translateY(6px);
-    }
   }
 
   .steps {
@@ -912,6 +866,8 @@
   }
   /* On a phone the text sits on a soft fade under the chart, never on top of the dots. */
   .card {
+    border: 0;
+    border-radius: 0;
     pointer-events: auto;
     width: 100%;
     padding: 2.2rem 1.25rem 5dvh;
@@ -920,11 +876,11 @@
   .card h2,
   .panel h2 {
     margin: 0 0 0.4rem;
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
-    font-weight: 800;
-    font-size: 1.55rem;
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
   .card p {
@@ -986,7 +942,7 @@
     font-size: 0.9rem;
   }
   .budget b {
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-size: 1.15rem;
     color: var(--red-text);
   }
@@ -1020,7 +976,7 @@
   }
   .picks .n {
     width: 1rem;
-    font-family: 'Bricolage Grotesque Variable', sans-serif;
+    font-family: var(--display);
     font-weight: 800;
     font-size: 1.2rem;
     color: var(--red-text);
@@ -1029,7 +985,7 @@
     width: 2.5rem;
     height: 2.5rem;
     object-fit: contain;
-    background: #fff;
+    background: var(--raised);
     border: 1px solid var(--faint);
   }
   .picks a {
@@ -1094,10 +1050,6 @@
     .fit,
     .callout {
       transition: none !important;
-    }
-    .dot.float,
-    .cue {
-      animation: none;
     }
   }
 </style>

@@ -13,20 +13,18 @@ const measurers = new Set(iems.flatMap((i) => i.measurers)).size;
   description={`The full table behind the chart: ${meta.counts.listed} IEMs, every score and store fact, free to browse and download.`}
 >
   <section class="wrap head">
-    <p class="eyebrow">Open data</p>
-    <h1>The table behind the chart.</h1>
+    <h1>The data</h1>
     <p class="lede">
-      Every dot on the chart is one row here: {meta.counts.listed} IEMs, pulled together from {measurers} independent
-      measurers and three stores into one place. Sort it, search it, or take it away and explore on your own.
+      Every dot on the chart is one row here: {meta.counts.listed} IEMs, from {measurers} independent measurers and
+      three stores.
     </p>
     <ul class="dl">
       <li>
         <a class="btn" href="/data/iems.csv" download="iem-india.csv">Download CSV</a>
-        <span class="muted small">{iems.length} rows, {COLUMNS.length} columns. Opens in Excel or Google Sheets.</span>
+        <span class="muted small">{iems.length} rows, {COLUMNS.length} columns.</span>
       </li>
       <li>
         <a class="btn ghost" href="/data/iems.json" download="iem-india.json">Download JSON</a>
-        <span class="muted small">The same records, nested, as the site reads them.</span>
       </li>
       <li>
         <a class="btn ghost" href="/data/meta.json" download="iem-india-meta.json">Method file</a>
@@ -38,8 +36,7 @@ const measurers = new Set(iems.flatMap((i) => i.measurers)).size;
   <section class="wrap">
     <DataTable client:load />
     <p class="muted small hint">
-      Showing the main columns. The CSV has all {COLUMNS.length}, including box contents, specs and who measured each
-      IEM. Click a name for the full breakdown.
+      The CSV has all {COLUMNS.length} columns. Click a name for the full breakdown.
     </p>
   </section>
 

@@ -1,26 +1,28 @@
 :root {
   color-scheme: light only;
-  --bg: #f6f1e7;
-  --surface: #f6f1e7;
+  /* A printed product-test report: white paper, black ink, one red for the "buy from here" corner. */
+  --bg: #ffffff;
+  --surface: #ffffff;
   --raised: #ffffff;
-  --ink: #161616;
-  --muted: #5f5a52;
-  --line: #d8d0c2;
-  --grid: #e9e2d5;
-  --accent: #e8432c;
-  --accent-ink: #b9301c;
-  --accent-soft: #f8ddd5;
-  --teal: #161616;
-  --teal-soft: #e9e2d5;
-  --warn: #b3261e;
-  --warn-soft: #f6dcd8;
-  --dot: #4d4943;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 10px 30px rgb(0 0 0 / 0.08);
-  --display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
-  --body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ink: #111111;
+  --muted: #555555;
+  --line: #d6d6d6;
+  --rule: #111111;
+  --grid: #ececec;
+  --accent: #d7261e;
+  --accent-ink: #b0170f;
+  --accent-soft: #fce6e4;
+  --teal: #111111;
+  --teal-soft: #f1f1f1;
+  --warn: #b0170f;
+  --warn-soft: #fce6e4;
+  --dot: #4a4a4a;
+  --shadow: 0 2px 10px rgb(0 0 0 / 0.12);
+  --display: 'Libre Franklin Variable', 'Franklin Gothic Medium', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Libre Franklin Variable', 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --wrap: 1120px;
-  --r: 4px;
+  --r: 2px;
 }
 
 *,
@@ -50,17 +52,18 @@ h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.2rem, 8.4vw, 4.4rem);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 800;
 }
 h2 {
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
+  font-size: clamp(1.4rem, 3.6vw, 1.9rem);
 }
 h3 {
   font-size: 1.2rem;
@@ -127,15 +130,12 @@ code,
   font-size: 0.875rem;
 }
 .eyebrow {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--accent-ink);
-  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 0.3rem;
 }
 .lede {
-  font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+  font-size: clamp(1.05rem, 2.4vw, 1.2rem);
   color: var(--muted);
   max-width: 40rem;
 }
@@ -183,21 +183,23 @@ code,
 
 .seg {
   display: inline-flex;
-  padding: 3px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink);
   border-radius: var(--r);
   background: var(--surface);
-  gap: 2px;
   flex-wrap: wrap;
 }
 .seg button {
   border: 0;
+  border-left: 1px solid var(--ink);
   background: none;
-  border-radius: var(--r);
+  border-radius: 0;
   padding: 0.4rem 0.85rem;
   min-height: 2.4rem;
   font-weight: 600;
-  color: var(--muted);
+  color: var(--ink);
+}
+.seg button:first-child {
+  border-left: 0;
 }
 .seg button[aria-pressed='true'] {
   background: var(--ink);
@@ -208,7 +210,7 @@ code,
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.1rem 0.5rem;
+  padding: 0 0.4rem;
   border-radius: var(--r);
   border: 1px solid var(--line);
   font-size: 0.75rem;
@@ -220,7 +222,6 @@ code,
 .badge.warn {
   border-color: var(--warn);
   color: var(--warn);
-  background: var(--warn-soft);
 }
 .badge.proxy {
   border-style: dashed;
@@ -233,14 +234,11 @@ code,
 }
 
 .note {
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
-  padding: 0.8rem 1rem;
-  border-radius: 0 var(--r) var(--r) 0;
+  border-left: 3px solid var(--rule);
+  padding: 0.2rem 0 0.2rem 1rem;
 }
 .note.teal {
-  border-color: var(--teal);
-  background: var(--teal-soft);
+  border-color: var(--line);
 }
 .note p:last-child {
   margin: 0;

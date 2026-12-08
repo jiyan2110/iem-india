@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import { bandStats, headlinePair, inr, meta, PLUGS, plugLabel, r2Text, DEFAULT_W } from '../lib/data';
-import { PDF_URL, LINKEDIN_URL } from '../lib/site';
 
 const c = meta.counts;
 const bands = PLUGS.map((p) => ({ plug: p, rows: bandStats(p) }));
@@ -13,15 +12,10 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
   description="What the chart shows in plain words: price barely predicts sound, tone is taste, and what the data cannot tell you."
 >
   <article class="wrap page">
-    <p class="eyebrow">Findings</p>
-    <h1>What the chart says, in words.</h1>
-    <p class="lede">
-      The <a href="/chart">chart</a> lets you look for yourself. This page is the short version of what I saw in it.
-    </p>
+    <h1>Findings</h1>
 
     <section class="block">
-      <p class="eyebrow">1 · Does paying more help?</p>
-      <h2>Price barely predicts sound.</h2>
+      <h2>Does paying more help? Barely</h2>
       <div class="read">
         <p>
           If money bought sound, the dots would climb as they get pricier. They do not. For 3.5 mm IEMs the link
@@ -47,8 +41,7 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
     </section>
 
     <section class="block">
-      <p class="eyebrow">2 · By budget</p>
-      <h2>The typical score is flat across budgets.</h2>
+      <h2>The typical score by budget</h2>
       <div class="bands">
         <table>
           <caption class="sr-only">Median Harman score by price band and plug type</caption>
@@ -77,20 +70,12 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
             }
           </tbody>
         </table>
-        <p class="muted small">
-          Median Harman score of measured IEMs in each band. The gaps between bands are smaller than the measurement
-          noise.
-        </p>
-        <p class="note small">
-          <strong>Read scores as fuzzy.</strong>{' '}
-          {meta.disclaimers[1]}
-        </p>
+        <p class="muted small">The gaps between bands are smaller than the measurement noise.</p>
       </div>
     </section>
 
     <section class="block">
-      <p class="eyebrow">3 · Find your sound</p>
-      <h2>Warm or bright is taste. Distance from the target is not.</h2>
+      <h2>Warm or bright is taste; distance from the target is not</h2>
       <div class="read">
         <p>
           Tone says which way an IEM leans from the Harman target. Warmer means more bass. Brighter means more treble.
@@ -105,8 +90,7 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
     </section>
 
     <section class="block">
-      <p class="eyebrow">4 · How the score works</p>
-      <h2>One number, three parts, all adjustable.</h2>
+      <h2>How the score works</h2>
       <ul class="three">
         <li class="card">
           <span class="w">{DEFAULT_W.sound}</span>
@@ -131,8 +115,7 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
     </section>
 
     <section class="block">
-      <p class="eyebrow">5 · What the data cannot tell you</p>
-      <h2>The honest bit.</h2>
+      <h2>What the data cannot tell you</h2>
       <ul class="facts">
         <li><b>{c.measured}</b> of {c.listed} IEMs are measured by at least one independent person.</li>
         <li><b>{c.proxy}</b> are collab editions where only the base model is measured. They are marked Proxy and lose points.</li>
@@ -142,8 +125,6 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
       </ul>
       <p class="cta">
         <a class="btn ghost" href="/data">See and download the data</a>
-        <a class="btn ghost" href={PDF_URL}>Read the write-up (PDF)</a>
-        <a class="btn ghost" href={LINKEDIN_URL}>Find me on LinkedIn</a>
       </p>
     </section>
   </article>
@@ -177,7 +158,10 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
     gap: 0.7rem;
   }
   .pairs li {
-    padding: 0.8rem 1rem;
+    padding: 0.7rem 0 0;
+    border: 0;
+    border-top: 2px solid var(--rule);
+    border-radius: 0;
   }
   .bands td,
   .bands th {
@@ -214,7 +198,10 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
     gap: 0.8rem;
   }
   .three li {
-    padding: 1rem 1.1rem;
+    padding: 0.8rem 0 0;
+    border: 0;
+    border-top: 2px solid var(--rule);
+    border-radius: 0;
   }
   .three p {
     margin: 0;
@@ -228,8 +215,9 @@ const pairs = PLUGS.map((p) => ({ plug: p, ...headlinePair(p) }));
     float: right;
     font-family: var(--display);
     font-size: 2.2rem;
+    font-weight: 800;
     line-height: 1;
-    color: var(--accent-ink);
+    color: var(--ink);
   }
   .cta {
     display: flex;
